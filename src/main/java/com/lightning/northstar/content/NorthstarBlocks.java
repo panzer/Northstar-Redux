@@ -31,6 +31,7 @@ import com.lightning.northstar.block.tech.rocket_waypoint.RocketWaypointBlock;
 import com.lightning.northstar.block.tech.solar_panel.SolarPanelBlock;
 import com.lightning.northstar.block.tech.solar_panel.SolarPanelBlockEntity;
 import com.lightning.northstar.block.tech.telescope.TelescopeBlock;
+import com.lightning.northstar.block.tech.large_telescope.LargeTelescopeBlock;
 import com.lightning.northstar.block.tech.temperature_regulator.TemperatureRegulatorBlock;
 import com.lightning.northstar.block.tech.temperature_regulator.TemperatureRegulatorMovementBehaviour;
 import com.lightning.northstar.block.tech.temperature_regulator.TemperatureRegulatorMovingInteractionBehaviour;
@@ -3812,6 +3813,17 @@ public class NorthstarBlocks {
             .item()
             .model(NorthstarDataGenModels.itemGeneratedItem())
             .build()
+            .register();
+
+    public static final BlockEntry<LargeTelescopeBlock> LARGE_TELESCOPE_ELEMENT = REGISTRATE
+            .block("large_telescope_element", LargeTelescopeBlock::new)
+            .initialProperties(SharedProperties::softMetal)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .noOcclusion()
+                    .sound(SoundType.NETHERITE_BLOCK))
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(NorthstarDataGenModels.manualModel())
+            .simpleItem()
             .register();
 
     public static final BlockEntry<AstronomyTableBlock> ASTRONOMY_TABLE = REGISTRATE

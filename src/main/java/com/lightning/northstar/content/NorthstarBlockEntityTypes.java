@@ -21,6 +21,7 @@ import com.lightning.northstar.block.tech.ice_box.IceBoxRenderer;
 import com.lightning.northstar.block.tech.large_fan.LargeFanBlockEntity;
 import com.lightning.northstar.block.tech.large_fan.LargeFanRenderer;
 import com.lightning.northstar.block.tech.large_fan.LargeFanVisual;
+import com.lightning.northstar.block.tech.large_telescope.LargeTelescopeBlockEntity;
 import com.lightning.northstar.block.tech.oxygen_detector.OxygenDetectorBlockEntity;
 import com.lightning.northstar.block.tech.oxygen_filler.OxygenFillerBlockEntity;
 import com.lightning.northstar.block.tech.oxygen_filler.OxygenFillerRenderer;
@@ -135,6 +136,11 @@ public class NorthstarBlockEntityTypes {
     public static final BlockEntityEntry<OxygenDetectorBlockEntity> OXYGEN_DETECTOR = REGISTRATE
             .blockEntity("oxygen_detector", OxygenDetectorBlockEntity::new)
             .validBlocks(NorthstarBlocks.OXYGEN_DETECTOR)
+            .register();
+
+    public static final BlockEntityEntry<LargeTelescopeBlockEntity> LARGE_TELESCOPE_ELEMENT = REGISTRATE
+            .blockEntity("large_telescope_element", LargeTelescopeBlockEntity::new)
+            .validBlocks(NorthstarBlocks.LARGE_TELESCOPE_ELEMENT)
             .register();
 
     public static final BlockEntityEntry<TargetingComputerRackBlockEntity> COMPUTER_RACK = REGISTRATE
