@@ -1,5 +1,6 @@
 package com.lightning.northstar.block.tech.large_telescope;
 
+import com.lightning.northstar.block.tech.large_fan.LargeFanBlockEntity;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
@@ -9,6 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -45,8 +47,14 @@ public class LargeTelescopeBlockEntity extends KineticBlockEntity implements IMu
         return isController() ? worldPosition : controllerPos;
     }
 
+    @SuppressWarnings("unchecked")
     @Override
-    public <T extends BlockEntity & IMultiBlockEntityContainer> T getControllerBE() {
+    @Nullable
+    public LargeTelescopeBlockEntity getControllerBE() {
+        if (isController() || !hasLevel())
+            return this;
+        if (level.getBlockEntity(controllerPos) instanceof LargeTelescopeBlockEntity element)
+            return element;
         return null;
     }
 
