@@ -5,6 +5,7 @@ plugins {
     id("net.neoforged.moddev.legacyforge") version "2.0.141"
     id("net.kyori.blossom") version "2.2.0"
     kotlin("jvm") version "2.1.21"
+    java
 }
 
 version = "0.6.6+1.20.1"
